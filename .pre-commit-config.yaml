@@ -1,0 +1,10 @@
+# コミット前に gitleaks で鍵やトークンの混入を止める（GitHub のプッシュ保護の代わり）。
+# 使い方（各自の PC で1回だけ）:
+#   pip install pre-commit   # または brew install pre-commit
+#   pre-commit install
+# 以後、git commit のたびにステージした変更が自動で検査される。
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
